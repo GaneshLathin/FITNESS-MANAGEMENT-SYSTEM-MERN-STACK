@@ -1,0 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/authMiddleware');
+const requireRole = require('../middleware/roleMiddleware');
+const { createAdmin, createTrainer, deleteTrainer, deleteAdmin, deleteClient, assignTrainer, modifyAssignedTrainer, getAllUsers, getAllClients, getAllTrainers } = require('../controllers/admin.controller');
+router.use(auth, requireRole('ADMIN'));
+router.post('/create-admin', createAdmin);
+router.post('/create-trainer', createTrainer);
+router.delete('/delete-trainer/:id', deleteTrainer);
+router.delete('/delete-admin/:id', deleteAdmin);
+router.delete('/delete-client/:id', deleteClient);
+router.post('/assign-trainer', assignTrainer);
+router.put('/modify-assigned-trainer', modifyAssignedTrainer);
+router.get('/users', getAllUsers);
+router.get('/all-clients', getAllClients);
+router.get('/all-trainers', getAllTrainers);
+module.exports = router;

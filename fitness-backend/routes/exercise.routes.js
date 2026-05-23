@@ -1,0 +1,14 @@
+const express = require('express');
+const multer = require('multer');
+const router = express.Router();
+const auth = require('../middleware/authMiddleware');
+const requireRole = require('../middleware/roleMiddleware');
+const { uploadMedia, createExercise, updateExercise, deleteExercise, listExercises } = require('../controllers/exercise.controller');
+const upload = multer({ storage: multer.memoryStorage() });
+router.use(auth, requireRole('ADMIN'));
+router.post('/upload', upload.single('file'), uploadMedia);
+router.post('/', createExercise);
+router.put('/:id', updateExercise);
+router.delete('/:id', deleteExercise);
+router.get('/', listExercises);
+module.exports = router;

@@ -1,0 +1,22 @@
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/authMiddleware');
+const requireRole = require('../middleware/roleMiddleware');
+const { listExercises, getMyClients, createWorkoutPlan, updateWorkoutPlan, updatePlanExercise, getAllWorkoutPlans, getWorkoutPlanById, assignPlan, getAllWorkoutPlansWithClients, deleteWorkoutPlan, getClientProgressDetail, getExerciseProgressReport, giveFeedback, getTrainerNotifications } = require('../controllers/trainer.controller');
+router.use(auth, requireRole('TRAINER'));
+// NOTE: /workout-plans/clients must be BEFORE /workout-plans/:planId
+router.get('/workout-plans/clients', getAllWorkoutPlansWithClients);
+router.get('/exercises', listExercises);
+router.get('/my-clients', getMyClients);
+router.post('/workout-plans', createWorkoutPlan);
+router.put('/workout-plans/:planId', updateWorkoutPlan);
+router.put('/plan-exercise/:planExerciseId', updatePlanExercise);
+router.get('/workout-plans', getAllWorkoutPlans);
+router.get('/workout-plans/:planId', getWorkoutPlanById);
+router.post('/assign-plan', assignPlan);
+router.delete('/workout-plans/:planId', deleteWorkoutPlan);
+router.get('/client/:clientId/progress-detail', getClientProgressDetail);
+router.get('/client/:clientId/exercise/:planExerciseId/report', getExerciseProgressReport);
+router.post('/feedback/:clientId', giveFeedback);
+router.get('/notifications', getTrainerNotifications);
+module.exports = router;
